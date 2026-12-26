@@ -16,8 +16,10 @@ I focus on turning memory-bound AI bottlenecks into measurable speedups, lower p
 - **`80.5%` flat `O(1)` VRAM saved** on Llama-3 128K-vocab chunked `Linear + Cross-Entropy` (`5.87 GB → 1.15 GB`, **`1.02×` faster**)
 - **`6.87×` lower non-GEMM overhead** on an end-to-end Llama-3-8B layer (`20.70 ms → 18.16 ms`)
 
-#### 2. [`l4-llm-serving-cost-bench`](https://github.com/coder12145/l4-llm-serving-cost-bench) *(Benchmarking in progress)*
-Real-world **`Qwen2.5-7B-Instruct`** serving cost & throughput suite on NVIDIA L4 — comparing naive HF Eager FP16 vs SDPA FlashAttention, dynamic batching, `torch.compile`, and 4-bit NF4 quantization in **tok/s, TTFT, peak VRAM, and `$/1M` output tokens**.
+#### 2. [`l4-llm-serving-cost-bench`](https://github.com/coder12145/l4-llm-serving-cost-bench)
+Real-world **`Qwen2.5-7B-Instruct`** serving cost & throughput suite on **NVIDIA L4 (`$0.70/hr`)** — comparing naive HF Eager FP16 vs SDPA FlashAttention, dynamic batching, and 4-bit NF4 quantization:
+- **`33.16×` throughput** (`16.4 → 544.2 tok/s`) & **`97.0%` lower serving cost** (**`$11.85 → $0.36` / 1M output tokens**, `$1,185/mo → $36/mo` at 100M tok/mo)
+- **Pareto sweet spot (`NF4, B=16`):** **`235.0 tok/s` (`$0.83/1M`)**, **`5.98 GB` VRAM**, and **`17.6 tok/s/user`** (faster than FP16 `B=1`!)
 
 #### 3. [`MicroPack VN`](https://micro-pack-vn.netlify.app/) *(Live Web App)*
 Public 2D sheet-cutting and nesting optimization web tool designed to minimize material waste for industrial board cutting (`2440×1220 mm`).
